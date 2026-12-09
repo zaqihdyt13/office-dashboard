@@ -6,4 +6,10 @@ const getCharts = async () => {
   return response.data.data;
 };
 
-export default { getCharts };
+const getRecords = async () => {
+  const response = await api.get("/dashboard/records");
+
+  return response.data.data;
+};
+
+export default { getCharts, getRecords };
