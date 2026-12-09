@@ -4,6 +4,8 @@ import useAuth from "../../../contexts/useAuth.js";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import loginSchema from "../schemas/loginSchema.js";
+import Input from "../../../components/ui/Input.jsx";
+import Button from "../../../components/ui/Button.jsx";
 
 const LoginPage = () => {
   const [errorMessage, setErrorMessage] = useState("");
@@ -12,7 +14,11 @@ const LoginPage = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
@@ -31,9 +37,7 @@ const LoginPage = () => {
 
       navigate("/dashboard");
     } catch (error) {
-      setErrorMessage(
-        error.response?.data?.message || "Unable to connect to the server"
-      );
+      setErrorMessage(error.response?.data?.message || "Unable to connect to the server");
     } finally {
       setIsLoading(false);
     }
@@ -43,74 +47,52 @@ const LoginPage = () => {
     <main className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
       <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-sm">
         <div className="mb-8 text-center">
-          <h1 className="text-2xl font-bold text-slate-800">
-            Office Dashboard
-          </h1>
-          <p className="mt-2 text-sm text-slate-500">
-            Sign in to access your account
-          </p>
+          <h1 className="text-2xl font-bold text-slate-800">Office Dashboard</h1>
+          <p className="mt-2 text-sm text-slate-500">Sign in to access your account</p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           {errorMessage && (
-            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
-              {errorMessage}
-            </p>
+            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">{errorMessage}</p>
           )}
 
           <div>
-            <label
-              htmlFor="email"
-              className="mb-2 block text-sm font-medium text-slate-700"
-            >
+            <label htmlFor="email" className="mb-2 block text-sm font-medium text-slate-700">
               Email Address
             </label>
 
-            <input
+            <Input
               id="email"
               type="email"
               placeholder="Enter your email"
               {...register("email")}
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="px-4 py-3"
             />
 
-            {errors.email && (
-              <p className="mt-1 text-sm text-red-500">
-                {errors.email.message}
-              </p>
-            )}
+            {errors.email && <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>}
           </div>
 
           <div>
-            <label
-              htmlFor="password"
-              className="mb-2 block text-sm font-medium text-slate-700"
-            >
+            <label htmlFor="password" className="mb-2 block text-sm font-medium text-slate-700">
               Password
             </label>
 
-            <input
+            <Input
               id="password"
               type="password"
               placeholder="Enter your password"
               {...register("password")}
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="px-4 py-3"
             />
 
             {errors.password && (
-              <p className="mt-1 text-sm text-red-500">
-                {errors.password.message}
-              </p>
+              <p className="mt-1 text-sm text-red-500">{errors.password.message}</p>
             )}
           </div>
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full rounded-lg bg-blue-600 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-          >
+          <Button type="submit" disabled={isLoading} className="w-full py-3 font-semibold">
             {isLoading ? "Signing in..." : "Sign In"}
-          </button>
+          </Button>
         </form>
       </div>
     </main>

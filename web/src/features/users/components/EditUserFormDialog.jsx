@@ -4,6 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { editUserSchema } from "../schemas/userSchema.js";
 import userService from "../services/userService.js";
 import officeService from "../services/officeService.js";
+import Button from "../../../components/ui/Button.jsx";
+import Input from "../../../components/ui/Input.jsx";
 
 const permissionOptions = [
   { value: "dashboard.charts", label: "Dashboard Charts" },
@@ -88,22 +90,13 @@ const EditUserFormDialog = ({ user, onSuccess, onCancel }) => {
             <div className="space-y-4">
               <div>
                 <label className="mb-1 block text-sm font-medium text-slate-700">Name</label>
-                <input
-                  {...register("name")}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500"
-                  placeholder="Enter name"
-                />
+                <Input {...register("name")} placeholder="Enter name" />
                 {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>}
               </div>
 
               <div>
                 <label className="mb-1 block text-sm font-medium text-slate-700">Email</label>
-                <input
-                  type="email"
-                  {...register("email")}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500"
-                  placeholder="Enter email"
-                />
+                <Input type="email" {...register("email")} placeholder="Enter email" />
                 {errors.email && (
                   <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
                 )}
@@ -113,10 +106,9 @@ const EditUserFormDialog = ({ user, onSuccess, onCancel }) => {
                 <label className="mb-1 block text-sm font-medium text-slate-700">
                   New Password
                 </label>
-                <input
+                <Input
                   type="password"
                   {...register("password")}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-blue-500"
                   placeholder="Leave empty to keep current password"
                 />
                 {errors.password && (
@@ -182,22 +174,13 @@ const EditUserFormDialog = ({ user, onSuccess, onCancel }) => {
           </div>
 
           <div className="flex shrink-0 justify-end gap-3 border-t border-slate-200 bg-white p-6">
-            <button
-              type="button"
-              onClick={onCancel}
-              disabled={isSubmitting}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50"
-            >
+            <Button variant="secondary" onClick={onCancel} disabled={isSubmitting}>
               Cancel
-            </button>
+            </Button>
 
-            <button
-              type="submit"
-              disabled={isSubmitting || isLoadingOffices || !!officeError}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
-            >
+            <Button type="submit" disabled={isSubmitting || isLoadingOffices || !!officeError}>
               {isSubmitting ? "Saving..." : "Save Changes"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>
