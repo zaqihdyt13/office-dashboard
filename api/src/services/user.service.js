@@ -70,6 +70,13 @@ const updateUser = async (userId, userData) => {
     }
   }
 
+  const updatedUserData = { ...userData };
+
+  if (updatedUserData.password !== undefined) {
+    updatedUserData.passwordHash = await argon2.hash(updatedUserData.password);
+    delete updatedUserData.password;
+  }
+
   const client = await pool.connect();
 
   try {
@@ -85,7 +92,7 @@ const updateUser = async (userId, userData) => {
       }
     }
 
-    const user = await userRepository.updateUser(client, userId, userData);
+    const user = await userRepository.updateUser(client, userId, updatedUserData);
 
     if (userData.permissions !== undefined) {
       await userRepository.replaceUserPermissions(client, userId, userData.permissions);

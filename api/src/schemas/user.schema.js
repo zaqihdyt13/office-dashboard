@@ -18,6 +18,7 @@ export const createUserSchema = z.object({
 export const updateUserSchema = z.object({
     name: z.string().trim().min(1, "Name is required").max(100, "Name must not exceed 100 characters").optional(),
     email: z.string().trim().email("Invalid email format").max(150, "Email must not exceed 150 characters").optional(),
+    password: z.string().min(8, "Password must be at least 8 characters").optional(),
     isActive: z.boolean().optional(),
     permissions: z.array(z.enum(permissions)).optional(),
     officeIds: z.array(z.string().uuid("Invalid office ID")).optional(),

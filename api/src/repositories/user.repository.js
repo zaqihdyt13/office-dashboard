@@ -130,8 +130,12 @@ const updateUser = async (client, userId, userData) => {
         WHEN $4::BOOLEAN THEN $5
         ELSE email
       END,
-      is_active = CASE
+      password_hash = CASE
         WHEN $6::BOOLEAN THEN $7
+        ELSE password_hash
+      END,
+      is_active = CASE
+        WHEN $8::BOOLEAN THEN $9
         ELSE is_active
       END,
       updated_at = NOW()
@@ -145,6 +149,8 @@ const updateUser = async (client, userId, userData) => {
     userData.name ?? null,
     userData.email !== undefined,
     userData.email ?? null,
+    userData.passwordHash !== undefined,
+    userData.passwordHash ?? null,
     userData.isActive !== undefined,
     userData.isActive ?? null,
   ];

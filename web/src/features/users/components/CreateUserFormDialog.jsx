@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import userSchema from "../schemas/userSchema.js";
+import { createUserSchema } from "../schemas/userSchema.js";
 import userService from "../services/userService.js";
 import officeService from "../services/officeService.js";
 
@@ -20,7 +20,7 @@ const CreateUserFormDialog = ({ onSuccess, onCancel }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const { register, handleSubmit, formState: { errors } } = useForm({
-    resolver: zodResolver(userSchema),
+    resolver: zodResolver(createUserSchema),
     defaultValues: {
       name: "",
       email: "",

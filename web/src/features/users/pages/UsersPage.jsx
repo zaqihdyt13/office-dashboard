@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import userService from "../services/userService.js";
 import CreateUserFormDialog from "../components/CreateUserFormDialog.jsx";
+import EditUserFormDialog from "../components/EditUserFormDialog.jsx";
 
 const UsersPage = () => {
   const [users, setUsers] = useState([]);
@@ -8,6 +9,7 @@ const UsersPage = () => {
   const [error, setError] = useState("");
   const [permissionMessage, setPermissionMessage] = useState("");
   const [showCreateForm, setShowCreateForm] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
@@ -40,6 +42,12 @@ const UsersPage = () => {
     setRefreshKey((previous) => previous + 1);
   };
 
+  const handleEditSuccess = () => {
+    setSelectedUser(null);
+
+    setRefreshKey((previous) => previous + 1);
+  };
+
   return (
     <main className="min-h-screen bg-slate-50 p-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -66,6 +74,14 @@ const UsersPage = () => {
         />
       )}
 
+      {selectedUser && (
+        <EditUserFormDialog
+          user={selectedUser}
+          onSuccess={handleEditSuccess}
+          onCancel={() => setSelectedUser(null)}
+        />
+      )}
+
       <div className="mt-8">
         {isLoading && <p className="text-slate-500">Loading users...</p>}
 
@@ -84,6 +100,7 @@ const UsersPage = () => {
                   <th className="px-6 py-4 font-semibold">Email</th>
                   <th className="px-6 py-4 font-semibold">Offices</th>
                   <th className="px-6 py-4 font-semibold">Status</th>
+                  <th className="px-6 py-4 font-semibold">Action</th>
                 </tr>
               </thead>
 
@@ -108,6 +125,16 @@ const UsersPage = () => {
                       >
                         {user.is_active ? "Active" : "Inactive"}
                       </span>
+                    </td>
+
+                    <td className="px-6 py-4">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedUser(user)}
+                        className="rounded-lg border border-blue-200 px-3 py-1.5 text-xs font-medium text-blue-600 hover:bg-blue-50"
+                      >
+                        Edit
+                      </button>
                     </td>
                   </tr>
                 ))}
