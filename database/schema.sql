@@ -1,11 +1,11 @@
 -- OFFICE TABLE
-CREATE TABLE offices (
+CREATE TABLE IF NOT EXISTS offices (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name VARCHAR(100) NOT NULL UNIQUE
 );
 
 -- USER TABLE
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
@@ -16,7 +16,7 @@ CREATE TABLE users (
 );
 
 -- USER PERMISSION TABLE
-CREATE TABLE user_permissions (
+CREATE TABLE IF NOT EXISTS user_permissions (
     user_id UUID NOT NULL
         REFERENCES users(id) ON DELETE CASCADE,
 
@@ -35,7 +35,7 @@ CREATE TABLE user_permissions (
 );
 
 -- USER OFFICE SCOPE TABLE
-CREATE TABLE user_office_scopes (
+CREATE TABLE IF NOT EXISTS user_office_scopes (
     user_id UUID NOT NULL
         REFERENCES users(id) ON DELETE CASCADE,
 
@@ -46,7 +46,7 @@ CREATE TABLE user_office_scopes (
 );
 
 -- DASHBOARD RECORD TABLE
-CREATE TABLE dashboard_records (
+CREATE TABLE IF NOT EXISTS dashboard_records (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
     office_id UUID NOT NULL
@@ -63,8 +63,8 @@ CREATE TABLE dashboard_records (
 );
 
 -- INDEXES
-CREATE INDEX idx_dashboard_records_office
+CREATE INDEX IF NOT EXISTS idx_dashboard_records_office
 ON dashboard_records(office_id);
 
-CREATE INDEX idx_dashboard_records_date
+CREATE INDEX IF NOT EXISTS idx_dashboard_records_date
 ON dashboard_records(record_date);
