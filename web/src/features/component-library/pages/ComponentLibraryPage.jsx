@@ -1,5 +1,16 @@
 import { useEffect, useState } from "react";
 import componentLibraryService from "../services/componentLibraryService.js";
+import ButtonShowcase from "../components/ButtonShowcase.jsx";
+import InputShowcase from "../components/InputShowcase.jsx";
+import CardShowcase from "../components/CardShowcase.jsx";
+import BadgeShowcase from "../components/BadgeShowcase.jsx";
+
+const showcaseComponents = {
+  Button: ButtonShowcase,
+  Input: InputShowcase,
+  Card: CardShowcase,
+  Badge: BadgeShowcase,
+};
 
 const ComponentLibraryPage = () => {
   const [components, setComponents] = useState([]);
@@ -12,6 +23,7 @@ const ComponentLibraryPage = () => {
       try {
         setIsLoading(true);
         setError("");
+        setPermissionMessage("");
 
         const result = await componentLibraryService.getComponents();
 
@@ -20,7 +32,7 @@ const ComponentLibraryPage = () => {
         if (error.response?.status === 403) {
           setPermissionMessage(error.response?.data?.message);
         } else {
-          setError(error.response?.data?.message);
+          setError(error.response?.data?.message || "Failed to load component library.");
         }
       } finally {
         setIsLoading(false);
@@ -34,7 +46,9 @@ const ComponentLibraryPage = () => {
     <main className="min-h-screen p-8">
       <h1 className="text-2xl font-bold text-slate-800">Component Library</h1>
 
-      <p className="mt-2 text-slate-600">Explore the available UI components.</p>
+      <p className="mt-2 text-slate-600">
+        Explore reusable UI components used throughout the application.
+      </p>
 
       <div className="mt-8">
         {isLoading && <p className="text-slate-500">Loading components...</p>}
@@ -46,32 +60,17 @@ const ComponentLibraryPage = () => {
         )}
 
         {!isLoading && !error && !permissionMessage && (
-          <>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {components.map((component) => (
-                <div
-                  key={component.name}
-                  className="rounded-xl border border-slate-200 bg-white p-6"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-lg font-semibold text-slate-800">{component.name}</h2>
+          <div className="space-y-8">
+            {components.map((component) => {
+              const Showcase = showcaseComponents[component.name];
 
-                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-600">
-                      {component.category}
-                    </span>
-                  </div>
+              if (!Showcase) {
+                return null;
+              }
 
-                  <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                    {component.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {components.length === 0 && (
-              <p className="py-6 text-center text-sm text-slate-500">No components available.</p>
-            )}
-          </>
+              return <Showcase key={component.name} component={component} />;
+            })}
+          </div>
         )}
       </div>
     </main>

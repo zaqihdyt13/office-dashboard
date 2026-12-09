@@ -20,11 +20,6 @@ const getComponents = () => {
       category: "Feedback",
       description: "A small label for displaying status or information.",
     },
-    {
-      name: "Table",
-      category: "Data Display",
-      description: "A structured way to display tabular data.",
-    },
   ];
 };
 
