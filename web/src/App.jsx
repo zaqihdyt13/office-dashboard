@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import LoginPage from "./features/auth/pages/LoginPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import DashboardPage from "./features/dashboard/pages/DashboardPage.jsx";
+import ComponentLibraryPage from "./features/component-library/pages/ComponentLibraryPage.jsx";
 
 const App = () => {
   return (
@@ -10,6 +11,8 @@ const App = () => {
 
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<DashboardPage />} />
+
+        <Route path="/component-library" element={<ComponentLibraryPage />} />
       </Route>
 
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
