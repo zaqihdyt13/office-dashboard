@@ -18,4 +18,8 @@ router.patch("/:userId", validate(updateUserSchema), userController.updateUser);
 
 router.patch("/:userId/deactivate", userController.deactivateUser);
 
+router.patch("/:userId/activate", userController.activateUser);
+
+router.delete("/:userId", userController.deleteUser);
+
 export default router;

@@ -24,4 +24,23 @@ const deactivateUser = async (userId) => {
   return response.data.data;
 };
 
-export default { getUsers, createUser, updateUser, deactivateUser };
+const activateUser = async (userId) => {
+  const response = await api.patch(`/users/${userId}/activate`);
+
+  return response.data.data;
+};
+
+const deleteUser = async (userId) => {
+  const response = await api.delete(`/users/${userId}`);
+
+  return response.data.data;
+};
+
+export default { 
+  getUsers, 
+  createUser, 
+  updateUser, 
+  deactivateUser,
+  activateUser,
+  deleteUser
+};

@@ -140,4 +140,64 @@ const deactivateUser = async (userId) => {
   }
 };
 
-export default { getAllUsers, createUser, updateUser, deactivateUser };
+const activateUser = async (userId) => {
+  const existingUser = await userRepository.findUserById(userId);
+
+  if (!existingUser) {
+    const error = new Error("User not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+
+    const user = await userRepository.activateUser(client, userId);
+
+    await client.query("COMMIT");
+
+    return user;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+};
+
+const deleteUser = async (userId) => {
+  const existingUser = await userRepository.findUserById(userId);
+
+  if (!existingUser) {
+    const error = new Error("User not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+
+    const user = await userRepository.deleteUser(client, userId);
+
+    await client.query("COMMIT");
+
+    return user;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+};
+
+export default { 
+  getAllUsers, 
+  createUser, 
+  updateUser, 
+  deactivateUser, 
+  activateUser,
+  deleteUser, };

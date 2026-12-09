@@ -173,6 +173,31 @@ const deactivateUser = async (client, userId) => {
   return result.rows[0] || null;
 };
 
+const activateUser = async (client, userId) => {
+  const query = `
+    UPDATE users
+    SET is_active = TRUE, updated_at = NOW()
+    WHERE id = $1
+    RETURNING id, name, email, is_active
+  `;
+
+  const result = await client.query(query, [userId]);
+
+  return result.rows[0] || null;
+};
+
+const deleteUser = async (client, userId) => {
+  const query = `
+    DELETE FROM users
+    WHERE id = $1
+    RETURNING id, name, email
+  `;
+
+  const result = await client.query(query, [userId]);
+
+  return result.rows[0] || null;
+};
+
 const setUserOfficeScopes = async (client, userId, officeIds) => {
   const query = `
     INSERT INTO user_office_scopes (user_id, office_id)
@@ -203,6 +228,8 @@ export default {
   createUser,
   updateUser,
   deactivateUser,
+  activateUser,
+  deleteUser,
   setUserPermissions,
   setUserOfficeScopes,
   replaceUserPermissions,

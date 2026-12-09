@@ -62,6 +62,36 @@ const UsersPage = () => {
     }
   };
 
+  const handleActivate = async (user) => {
+    const confirmed = window.confirm(`Are you sure you want to activate ${user.name}?`);
+
+    if (!confirmed) return;
+
+    try {
+      await userService.activateUser(user.id);
+
+      setRefreshKey((previous) => previous + 1);
+    } catch (error) {
+      setError(error.response?.data?.message);
+    }
+  };
+
+  const handleDelete = async (user) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to permanently delete ${user.name}? This action cannot be undone.`,
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await userService.deleteUser(user.id);
+
+      setRefreshKey((previous) => previous + 1);
+    } catch (error) {
+      setError(error.response?.data?.message);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-slate-50 p-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -141,23 +171,42 @@ const UsersPage = () => {
                       </span>
                     </td>
 
-                    <td className="px-6 py-4 flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedUser(user)}
-                        className="rounded-lg border border-blue-200 px-3 py-1.5 text-xs font-medium text-blue-600 hover:bg-blue-50"
-                      >
-                        Edit
-                      </button>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedUser(user)}
+                          className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                        >
+                          Edit
+                        </button>
 
-                      <button
-                        type="button"
-                        onClick={() => handleDeactivate(user)}
-                        disabled={!user.is_active}
-                        className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
-                      >
-                        Deactivate
-                      </button>
+                        {user.is_active ? (
+                          <button
+                            type="button"
+                            onClick={() => handleDeactivate(user)}
+                            className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+                          >
+                            Deactivate
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleActivate(user)}
+                            className="rounded-lg border border-green-200 px-3 py-1.5 text-xs font-medium text-green-600 hover:bg-green-50"
+                          >
+                            Activate
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(user)}
+                          className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+                        >
+                          Delete
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

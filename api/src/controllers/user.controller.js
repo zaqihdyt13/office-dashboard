@@ -56,9 +56,39 @@ const deactivateUser = async (req, res, next) => {
   }
 };
 
+const activateUser = async (req, res, next) => {
+  try {
+    const user = await userService.activateUser(req.params.userId);
+
+    res.status(200).json({
+      success: true,
+      message: "User activated successfully",
+      data: user,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const deleteUser = async (req, res, next) => {
+  try {
+    const user = await userService.deleteUser(req.params.userId);
+
+    res.status(200).json({
+      success: true,
+      message: "User deleted successfully",
+      data: user,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export default {
   getAllUsers,
   createUser,
   updateUser,
   deactivateUser,
+  activateUser,
+  deleteUser,
 };
