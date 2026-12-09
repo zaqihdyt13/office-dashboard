@@ -18,4 +18,10 @@ const updateUser = async (userId, userData) => {
   return response.data.data;
 };
 
-export default { getUsers, createUser, updateUser };
+const deactivateUser = async (userId) => {
+  const response = await api.patch(`/users/${userId}/deactivate`);
+
+  return response.data.data;
+};
+
+export default { getUsers, createUser, updateUser, deactivateUser };

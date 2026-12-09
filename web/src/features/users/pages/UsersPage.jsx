@@ -48,6 +48,20 @@ const UsersPage = () => {
     setRefreshKey((previous) => previous + 1);
   };
 
+  const handleDeactivate = async (user) => {
+    const confirmed = window.confirm(`Are you sure you want to deactivate ${user.name}?`);
+
+    if (!confirmed) return;
+
+    try {
+      await userService.deactivateUser(user.id);
+
+      setRefreshKey((previous) => previous + 1);
+    } catch (error) {
+      setError(error.response?.data?.message);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-slate-50 p-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -127,13 +141,22 @@ const UsersPage = () => {
                       </span>
                     </td>
 
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 flex flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={() => setSelectedUser(user)}
                         className="rounded-lg border border-blue-200 px-3 py-1.5 text-xs font-medium text-blue-600 hover:bg-blue-50"
                       >
                         Edit
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleDeactivate(user)}
+                        disabled={!user.is_active}
+                        className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        Deactivate
                       </button>
                     </td>
                   </tr>
