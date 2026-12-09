@@ -5,11 +5,8 @@ import requirePermission from "../middleware/permission.js";
 
 const router = Router();
 
-router.get(
-  "/",
-  authMiddleware,
-  requirePermission("component-library.view"),
-  componentLibraryController.getComponents,
-);
+router.use(authMiddleware);
+
+router.get("/", requirePermission("component-library.view"), componentLibraryController.getComponents);
 
 export default router;

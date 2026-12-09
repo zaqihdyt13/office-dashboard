@@ -6,18 +6,10 @@ import requirePermission from "../middleware/permission.js";
 
 const router = Router();
 
-router.get(
-  "/records",
-  authMiddleware,
-  requirePermission("dashboard.table"),
-  dashboardController.getRecords,
-);
+router.use(authMiddleware);
 
-router.get(
-  "/charts",
-  authMiddleware,
-  requirePermission("dashboard.charts"),
-  dashboardController.getChartData,
-);
+router.get("/records", requirePermission("dashboard.table"), dashboardController.getRecords);
+
+router.get("/charts", requirePermission("dashboard.charts"), dashboardController.getChartData);
 
 export default router;

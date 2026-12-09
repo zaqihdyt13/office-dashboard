@@ -4,6 +4,7 @@ import authRoutes from "./routes/auth.routes.js";
 import dashboardRoutes from "./routes/dashboard.routes.js";
 import componentLibraryRoutes from "./routes/component-library.routes.js";
 import userRoutes from "./routes/user.routes.js";
+import officeRoutes from "./routes/office.routes.js";
 import notFound from "./middleware/not-found.js";
 import errorHandler from "./middleware/error-handler.js";
 
@@ -23,6 +24,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/component-library", componentLibraryRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/offices", officeRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
