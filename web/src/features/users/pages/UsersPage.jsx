@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import userService from "../services/userService.js";
+import CreateUserFormDialog from "../components/CreateUserFormDialog.jsx";
 
 const UsersPage = () => {
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [permissionMessage, setPermissionMessage] = useState("");
+  const [showCreateForm, setShowCreateForm] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -29,7 +32,13 @@ const UsersPage = () => {
     };
 
     fetchUsers();
-  }, []);
+  }, [refreshKey]);
+
+  const handleCreateSuccess = () => {
+    setShowCreateForm(false);
+
+    setRefreshKey((previous) => previous + 1);
+  };
 
   return (
     <main className="min-h-screen bg-slate-50 p-8">
@@ -38,7 +47,24 @@ const UsersPage = () => {
           <h1 className="text-2xl font-bold text-slate-800">User Management</h1>
           <p className="mt-2 text-sm text-slate-600">Manage users and their access permissions.</p>
         </div>
+
+        {!showCreateForm && (
+          <button
+            type="button"
+            onClick={() => setShowCreateForm(true)}
+            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+          >
+            + Add User
+          </button>
+        )}
       </div>
+
+      {showCreateForm && (
+        <CreateUserFormDialog
+          onSuccess={handleCreateSuccess}
+          onCancel={() => setShowCreateForm(false)}
+        />
+      )}
 
       <div className="mt-8">
         {isLoading && <p className="text-slate-500">Loading users...</p>}
