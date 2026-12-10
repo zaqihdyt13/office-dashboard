@@ -20,7 +20,7 @@ A role-based office dashboard application built with React, Node.js, Express, an
 
 - **Frontend:** React, Vite, Tailwind CSS, React Router DOM, Axios, React Hook Form, Zod, Chart.js.
 - **Backend:** Node.js, Express, PostgreSQL, JSON Web Token (JWT), Argon2, Zod, pg.
-- **Development Tools:** Docker Compose, Postman, Git, npm.
+- **Development Tools:** Docker Compose, Postman, Git, AI Tools.
 
 ## Roles and Permissions
 
