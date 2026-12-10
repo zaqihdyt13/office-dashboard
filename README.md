@@ -1,3 +1,5 @@
+<img width="942" height="489" alt="image" src="https://github.com/user-attachments/assets/546c7228-8c52-4154-9658-0e5b881217db" />
+
 # Office Dashboard
 
 A role-based office dashboard application built with React, Node.js, Express, and PostgreSQL.
@@ -128,6 +130,8 @@ npm run dev
 ## Technical Limitations
 
 - **Basic UI Design:** The interface focuses on functionality and responsiveness. Further visual refinement is possible.
+- No Refresh Token: The authentication system currently uses access tokens without a refresh token mechanism.
+- Client-Side Logout: Logout is currently handled on the frontend by clearing the authentication state without calling a backend logout endpoint.
 - **No Toast Notifications:** User feedback currently relies on basic messages and dialogs rather than a dedicated toast notification system.
 - **No ORM:** The backend uses `pg` with raw SQL queries to maintain direct control over database operations and avoid additional ORM abstraction and dependencies. This requires queries and database changes to be managed explicitly.
 - **Static Component Library Metadata:** Component names, categories, and descriptions are defined in the backend service rather than stored in the database.
